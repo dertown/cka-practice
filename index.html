@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>CKA Practice — password required</title>
+<style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:460px;margin:12vh auto 0;padding:0 18px}
+h1{font-size:24px;margin:0 0 6px}p{color:#8b949e;margin:6px 0}input[type=password]{width:100%;padding:10px 12px;margin:14px 0 8px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font:inherit}
+button{padding:9px 20px;border-radius:8px;border:1px solid #1f6feb;background:#1f6feb;color:#fff;font:inherit;cursor:pointer}label{display:block;color:#8b949e;font-size:14px;margin-bottom:12px}
+#err{color:#f85149;min-height:1.4em}.d{margin-top:34px;padding:12px 14px;border:1px solid #30363d;border-radius:10px;background:#161b22;color:#8b949e;font-size:12px;line-height:1.6}</style></head>
+<body><main id="lock" style="visibility:hidden"><h1>CKA Practice</h1><p>This site is for our team. Enter the team password.</p>
+<form id="f"><input type="password" id="pw" autocomplete="current-password" autofocus placeholder="Password"><label><input type="checkbox" id="rem"> Remember on this device</label><button type="submit">Unlock</button></form>
+<p id="err"></p>
+<div class="d"><b style="color:#e6edf3">Disclaimer.</b> Educational practice material only, provided “as is” without warranty. Not official exam content and not affiliated with or endorsed by the Linux Foundation, the CNCF or the Kubernetes project. <b>No guarantee of passing any exam.</b> Terraform code and scripts may create infrastructure that incurs charges; you use them at your own risk. See the full notice on every page after unlocking. This is general information, not legal advice.</div></main>
+<script>
+(function(){
+"use strict";
+var B={"salt":"OsQ/haZ0PrkQFN8Iu9BQKw==","iv":"loXwo79k62O+L5b9","ct":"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","iter":600000},KEY="cka-k",te=new TextEncoder();
+function fromB64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function toB64(buf){var a=new Uint8Array(buf),s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function get(){try{return sessionStorage.getItem(KEY)||localStorage.getItem(KEY)}catch(e){return null}}
+function put(k,remember){try{(remember?localStorage:sessionStorage).setItem(KEY,k)}catch(e){}}
+function clear(){try{sessionStorage.removeItem(KEY);localStorage.removeItem(KEY)}catch(e){}}
+async function deriveKey(pw){
+  var base=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:fromB64(B.salt),iterations:B.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);
+}
+async function decryptPage(key){
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(B.iv)},key,fromB64(B.ct));
+  return new TextDecoder().decode(pt);
+}
+function write(html){document.open();document.write(html);document.close()}
+if(!window.crypto||!crypto.subtle){document.getElementById("lock").style.visibility="visible";document.getElementById("err").textContent="This page needs a secure (HTTPS) connection and a modern browser.";return}
+function showLock(){document.getElementById("lock").style.visibility="visible"}
+async function autoUnlock(){
+  var k=get();
+  if(!k){showLock();return}
+  try{
+    var key=await crypto.subtle.importKey("raw",fromB64(k),"AES-GCM",false,["decrypt"]);
+    write(await decryptPage(key));
+  }catch(e){clear();showLock()}
+}
+// wait for the page to finish loading: document.open() during parsing would be ignored
+if(document.readyState==="complete")autoUnlock();else window.addEventListener("load",autoUnlock);
+document.getElementById("f").onsubmit=async function(e){
+  e.preventDefault();
+  var err=document.getElementById("err"),btn=this.querySelector("button"),remember=document.getElementById("rem").checked,pw=document.getElementById("pw").value;
+  err.textContent="";btn.disabled=true;btn.textContent="Checking…";
+  var html,raw;
+  try{
+    var key=await deriveKey(pw);
+    raw=toB64(await crypto.subtle.exportKey("raw",key));
+    html=await decryptPage(key);
+  }catch(x){err.textContent="Incorrect password.";btn.disabled=false;btn.textContent="Unlock";return}
+  put(raw,remember);   // save BEFORE the page is replaced
+  write(html);
+};
+})();
+</script><noscript><p style="font:16px system-ui;color:#e6edf3;text-align:center">JavaScript is required to unlock this site.</p></noscript></body></html>
